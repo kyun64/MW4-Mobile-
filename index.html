@@ -414,6 +414,95 @@ section {
     line-height: 1.8;
 }
 
+/* DOWNLOADS */
+
+.downloads {
+    position: relative;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 6, 8, 0.35),
+            rgba(5, 6, 8, 0.82)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(5, 6, 8, 0.55),
+            rgba(5, 6, 8, 0.35)
+        ),
+        url("Downloads-Background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.download-card {
+    max-width: 760px;
+    margin-top: 40px;
+    padding: 32px;
+    background: rgba(10, 12, 15, 0.84);
+    border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(5px);
+}
+
+.download-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.download-platform {
+    color: #c0c3c9;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.download-status {
+    color: var(--red-light);
+    border: 1px solid var(--red);
+    padding: 8px 12px;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.download-card h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.download-card p {
+    color: #b0b3b9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.download-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px;
+    background: #252930;
+    color: #777d86;
+    border: 1px solid #343941;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: not-allowed;
+}
+
+.download-note {
+    margin-top: 15px;
+    font-size: 10px !important;
+    color: #92969e !important;
+}
+
 /* STUDIO */
 
 .studio {
@@ -536,6 +625,14 @@ footer {
         font-size: 60px;
     }
 
+    .download-card {
+        padding: 23px;
+    }
+
+    .downloads {
+        background-position: 43% center;
+    }
+
     .footer-content {
         flex-direction: column;
         align-items: flex-start;
@@ -562,6 +659,7 @@ footer {
             <li><a href="#features">PROJECT</a></li>
             <li><a href="#media">MEDIA</a></li>
             <li><a href="#updates">UPDATES</a></li>
+            <li><a href="#downloads">DOWNLOADS</a></li>
         </ul>
 
     </div>
@@ -725,14 +823,12 @@ footer {
 
         <div class="media-grid">
 
-            <!-- BETA MAIN MENU -->
-
             <article class="media-card">
 
                 <div class="media-image">
                     <img
                         src="Beta-Menu.jpg"
-                        alt="MW4 Mobile beta main menu showing an operator sitting on a tank"
+                        alt="MW4 Mobile beta main menu"
                         loading="lazy">
                 </div>
 
@@ -752,8 +848,6 @@ footer {
                 </div>
 
             </article>
-
-            <!-- BETA OPERATOR SELECTION -->
 
             <article class="media-card">
 
@@ -832,12 +926,61 @@ footer {
     </div>
 </section>
 
+<!-- DOWNLOADS -->
+
+<section class="downloads" id="downloads">
+    <div class="container">
+
+        <div class="section-tag">05 / OFFICIAL DOWNLOADS</div>
+
+        <h2 class="section-title">DOWNLOADS</h2>
+
+        <p class="section-description">
+            Official MW4 Mobile downloads will be published here
+            when a release becomes available.
+        </p>
+
+        <div class="download-card">
+
+            <div class="download-top">
+
+                <div class="download-platform">
+                    MW4 MOBILE / ANDROID
+                </div>
+
+                <div class="download-status">
+                    COMING SOON
+                </div>
+
+            </div>
+
+            <h3>MW4 MOBILE — BETA</h3>
+
+            <p>
+                The Android beta is currently in development.
+                The download will be published here when it is ready.
+            </p>
+
+            <button class="download-button" disabled>
+                DOWNLOAD APK — NOT AVAILABLE
+            </button>
+
+            <p class="download-note">
+                No download is currently available.
+                Check back for future release announcements.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
 <!-- STUDIO -->
 
 <section class="studio" id="studio">
     <div class="container">
 
-        <div class="section-tag">05 / DEVELOPER</div>
+        <div class="section-tag">06 / DEVELOPER</div>
 
         <h2 class="section-title">
             INDEPENDENT DEVELOPMENT.
@@ -908,4 +1051,4 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 </script>
 
 </body>
-            </html>
+        </html>
