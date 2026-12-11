@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -129,7 +128,6 @@ header {
         linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
     background-size: 55px 55px;
-    mask-image: linear-gradient(to bottom, black, transparent);
 }
 
 .hero-content {
@@ -152,7 +150,6 @@ header {
     line-height: 0.9;
     font-weight: 900;
     letter-spacing: -7px;
-    text-transform: uppercase;
 }
 
 .hero-logo span {
@@ -213,7 +210,7 @@ header {
     color: var(--red-light);
 }
 
-/* SECTION COMMON */
+/* GENERAL SECTIONS */
 
 section {
     padding: 100px 0;
@@ -317,7 +314,7 @@ section {
     line-height: 1.8;
 }
 
-/* MEDIA */
+/* MEDIA GALLERY */
 
 .media {
     background: var(--surface);
@@ -327,27 +324,64 @@ section {
 
 .media-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
     margin-top: 40px;
 }
 
-.media-item {
-    min-height: 210px;
-    background:
-        linear-gradient(145deg, #20242b, #111419);
+.media-card {
+    background: #0c0e12;
     border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #777d86;
-    font-size: 11px;
-    letter-spacing: 3px;
+    overflow: hidden;
     transition: 0.25s;
 }
 
-.media-item:hover {
+.media-card:hover {
     border-color: var(--red);
+    transform: translateY(-4px);
+}
+
+.media-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #15181d;
+}
+
+.media-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.media-card:hover .media-image img {
+    transform: scale(1.04);
+}
+
+.media-info {
+    padding: 22px;
+}
+
+.media-label {
+    display: inline-block;
+    color: var(--red-light);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.media-info h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.media-info p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
 }
 
 /* UPDATES */
@@ -436,10 +470,6 @@ footer {
     .feature-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
-    .media-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 @media(max-width: 650px) {
@@ -498,10 +528,6 @@ footer {
         min-height: 160px;
     }
 
-    .media-item {
-        min-height: 190px;
-    }
-
     .about-mark {
         min-height: 210px;
     }
@@ -525,7 +551,8 @@ footer {
 
         <a href="#home" class="brand">MW4 <span>MOBILE</span></a>
 
-        <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+        <button class="menu-button" id="menuButton"
+        aria-label="Open navigation" aria-expanded="false">
             ☰
         </button>
 
@@ -547,13 +574,17 @@ footer {
 <div class="hero" id="home">
     <div class="hero-content">
 
-        <div class="hero-label">AN INDEPENDENT DEVELOPMENT PROJECT</div>
+        <div class="hero-label">
+            AN INDEPENDENT DEVELOPMENT PROJECT
+        </div>
 
         <h1 class="hero-logo">
             MW4 <span>MOBILE</span>
         </h1>
 
-        <div class="hero-subtitle">A NEW MOBILE FPS EXPERIENCE</div>
+        <div class="hero-subtitle">
+            A NEW MOBILE FPS EXPERIENCE
+        </div>
 
         <p class="hero-description">
             An independent first-person shooter project
@@ -678,7 +709,7 @@ footer {
     </div>
 </section>
 
-<!-- MEDIA -->
+<!-- MEDIA GALLERY -->
 
 <section class="media" id="media">
     <div class="container">
@@ -688,18 +719,67 @@ footer {
         <h2 class="section-title">MEDIA GALLERY</h2>
 
         <p class="section-description">
-            Screenshots, gameplay previews and
-            development material from MW4 Mobile.
+            Development previews and early beta material
+            from MW4 Mobile.
         </p>
 
         <div class="media-grid">
 
-            <div class="media-item">GAMEPLAY 01</div>
-            <div class="media-item">ENVIRONMENT 02</div>
-            <div class="media-item">WEAPONRY 03</div>
-            <div class="media-item">DEVELOPMENT 04</div>
-            <div class="media-item">GAMEPLAY 05</div>
-            <div class="media-item">ENVIRONMENT 06</div>
+            <!-- BETA MAIN MENU -->
+
+            <article class="media-card">
+
+                <div class="media-image">
+                    <img
+                        src="Beta-Menu.jpg"
+                        alt="MW4 Mobile beta main menu showing an operator sitting on a tank"
+                        loading="lazy">
+                </div>
+
+                <div class="media-info">
+
+                    <div class="media-label">
+                        BETA BUILD
+                    </div>
+
+                    <h3>Beta Main Menu</h3>
+
+                    <p>
+                        An early look at the MW4 Mobile
+                        main menu during beta development.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- BETA OPERATOR SELECTION -->
+
+            <article class="media-card">
+
+                <div class="media-image">
+                    <img
+                        src="Beta-Operator-Change.jpg"
+                        alt="MW4 Mobile beta operator selection screen"
+                        loading="lazy">
+                </div>
+
+                <div class="media-info">
+
+                    <div class="media-label">
+                        BETA BUILD
+                    </div>
+
+                    <h3>Beta Operator Selection</h3>
+
+                    <p>
+                        An early preview of the operator
+                        selection interface during beta development.
+                    </p>
+
+                </div>
+
+            </article>
 
         </div>
 
@@ -723,8 +803,12 @@ footer {
         <div class="update-list">
 
             <article class="update">
-                <div class="update-meta">WEBSITE / DECEMBER 2026</div>
+                <div class="update-meta">
+                    WEBSITE / DECEMBER 2026
+                </div>
+
                 <h3>Official Website Established</h3>
+
                 <p>
                     The MW4 Mobile website is now online,
                     providing a central place for project
@@ -734,7 +818,9 @@ footer {
 
             <article class="update">
                 <div class="update-meta">DEVELOPMENT</div>
+
                 <h3>More News Coming Soon</h3>
+
                 <p>
                     Additional development information,
                     media and announcements will be
@@ -753,12 +839,14 @@ footer {
 
         <div class="section-tag">05 / DEVELOPER</div>
 
-        <h2 class="section-title">INDEPENDENT DEVELOPMENT.</h2>
+        <h2 class="section-title">
+            INDEPENDENT DEVELOPMENT.
+        </h2>
 
         <p class="section-description">
-            MW4 Mobile is developed under
-            Kyun Studio, an independent development identity
-            focused on creating mobile FPS experiences.
+            MW4 Mobile is developed under Kyun Studio,
+            an independent development identity focused
+            on creating mobile FPS experiences.
         </p>
 
         <div class="studio-name">
@@ -789,23 +877,35 @@ footer {
 </footer>
 
 <script>
+
 const menuButton = document.getElementById("menuButton");
 const navLinks = document.getElementById("navLinks");
 
 menuButton.addEventListener("click", () => {
+
     const isOpen = navLinks.classList.toggle("active");
+
     menuButton.setAttribute("aria-expanded", isOpen);
+
     menuButton.textContent = isOpen ? "✕" : "☰";
+
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
+
     link.addEventListener("click", () => {
+
         navLinks.classList.remove("active");
+
         menuButton.setAttribute("aria-expanded", "false");
+
         menuButton.textContent = "☰";
+
     });
+
 });
+
 </script>
 
 </body>
-</html>
+    </html>
